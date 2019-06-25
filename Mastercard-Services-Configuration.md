@@ -29,7 +29,7 @@ Collection of Mastercard Services configuration object for the Python client enc
 }
 ```
 
-Mastercard Directory Services
+### Mastercard Directory Services
 ```json
 {
   "paths": {
@@ -95,7 +95,7 @@ Mastercard Directory Services
   "encryptedKeyFieldName": "wrappedKey",
   "encryptedValueFieldName": "primaryAccountNumber",
   "dataEncoding": "base64",
-  "encryptionCertificate": "services/installments_fi/installments_public.crt",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
   "oaepPaddingDigestAlgorithm": "SHA-256"
 }
 ```
