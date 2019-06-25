@@ -5,7 +5,7 @@ To use field_level_encryption functions or api_encryption.add_encryption_layer()
 ## Object Properties
 `paths`: map of object for future specific path support, with the following properties:
 
-* `<path name>`: map of properties, always '$'(all), containing:
+* `<path name>`: map of properties, always `'$'`(all paths), containing:
 * `toEncrypt`: map of request paths to be encrypted where key is path to encrypt and value is encryption fields path
 * `toDecrypt`: map of response paths to be decrypted where key is encryption fields path and value is path to decrypt to
 
