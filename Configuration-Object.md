@@ -1,4 +1,4 @@
-Whether you decide to use the library integrating with a generated OpenAPI Client or by calling the field_level_encryption.encrypt_payload/field_level_encryption.decrypt_payload() functions, you need to create a proper config object to instruct which fields to encrypt or decrypt, how to encrypt/decrypt and more.
+Whether you decide to use the library integrating with a generated OpenAPI Client or by calling the `field_level_encryption.encrypt_payload/field_level_encryption.decrypt_payload()` functions, you need to create a proper config object to instruct which fields to encrypt or decrypt, how to encrypt/decrypt and more.
 
 To use field_level_encryption functions or api_encryption.add_encryption_layer() decorator, you have to create a proper config object accordingly with the Mastercard Service you intend to use.
 
@@ -27,10 +27,10 @@ dataEncoding: encoding used to encode/decode encrypted fields, 'hex' or 'base64'
 
 encryptionCertificate: path to the public encryption certificate (PEM or DER)
 
-# With Header encryption params:
+## With Header encryption params:
 useHttpHeaders: if true, fields ivFieldName, encryptedKeyFieldName, encryptionCertificateFingerprintFieldName, encryptionKeyFingerprintFieldName, oaepPaddingDigestAlgorithmFieldName will be included in the header instead of body
 
-# Using Private key
+## Using Private key
 decryptionKey: path to private key
 
 Using Private key store
