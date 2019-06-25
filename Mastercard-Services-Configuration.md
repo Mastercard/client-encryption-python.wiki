@@ -78,3 +78,24 @@ Mastercard Directory Services
   "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
 }
 ```
+
+### Installment APIs for Financial and Non-Financial Institutions
+```json
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {
+        "configReqData.primaryAccountNumber": "configReqData",
+        "receiveIssuerApprReqData.primaryAccountNumber": "receiveIssuerApprReqData"
+      },
+      "toDecrypt": {}
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "wrappedKey",
+  "encryptedValueFieldName": "primaryAccountNumber",
+  "dataEncoding": "base64",
+  "encryptionCertificate": "services/installments_fi/installments_public.crt",
+  "oaepPaddingDigestAlgorithm": "SHA-256"
+}
+```
