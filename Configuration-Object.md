@@ -23,7 +23,7 @@ To use field_level_encryption functions or api_encryption.add_encryption_layer()
 
 `oaepPaddingDigestAlgorithm`: OAEP padding digest algorithm to use (SHA1, SHA224, SHA256, SHA384, SHA512)
 
-`dataEncoding`: encoding used to encode/decode encrypted fields, 'hex' or 'base64'.
+`dataEncoding`: encoding used to encode/decode encrypted fields, `'hex'` or `'base64'`.
 
 `encryptionCertificate`: path to the public encryption certificate (PEM or DER)
 
