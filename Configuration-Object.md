@@ -2,7 +2,7 @@ Whether you decide to use the library integrating with a generated OpenAPI Clien
 
 To use field_level_encryption functions or api_encryption.add_encryption_layer() decorator, you have to create a proper config object accordingly with the Mastercard Service you intend to use.
 
-# Object Properties
+## Object Properties
 paths: map of object for future specific path support, with the following properties:
 
 <path name>: map of properties, always '$'(all), containing:
