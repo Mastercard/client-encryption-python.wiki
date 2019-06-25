@@ -1,8 +1,16 @@
-## Overview
+## Table of Contents
+- [Overview](#overview)
+- [Configurations](#configurations)
+    - [MDES Digital Enablement API](#mdes-digital-enablement-api)
+    - [Mastercard Directory Services](#mastercard-directory-services)
+    - [Mastercard Pay-As-You-Go](#mastercard-pay-as-you-go)
+    - [Installment APIs for Financial and Non-Financial Institutions](#installment-apis-for-financial-and-non-financial-institutions)
+
+## Overview <a name="overview"></a>
 Collection of Mastercard Services configuration object for the Python client encryption library.
 
-## Configurations
-### MDES Digital Enablement API
+## Configurations <a name="configurations"></a>
+### [MDES  Digital Enablement API](https://developer.mastercard.com/documentation/mdes-digital-enablement-api) <a name="mdes-digital-enablement-api"></a>
 ```json
 {
   "paths": {
@@ -29,7 +37,7 @@ Collection of Mastercard Services configuration object for the Python client enc
 }
 ```
 
-### Mastercard Directory Services
+### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
 ```json
 {
   "paths": {
@@ -56,7 +64,7 @@ Collection of Mastercard Services configuration object for the Python client enc
 }
 ```
 
-### Mastercard Pay-As-You-Go
+### [Mastercard Pay-As-You-Go](https://developer.mastercard.com/documentation/mpqr-paygo) <a name="mastercard-pay-as-you-go"></a>
 ```json
 {
   "paths": {
@@ -79,7 +87,7 @@ Collection of Mastercard Services configuration object for the Python client enc
 }
 ```
 
-### Installment APIs for Financial and Non-Financial Institutions
+### Installment APIs for [Financial](https://developer.mastercard.com/documentation/installments-api-fi) and [Non-Financial](https://developer.mastercard.com/documentation/installments-api-non-fi) Institutions <a name="installment-apis-for-financial-and-non-financial-institutions"></a>
 ```json
 {
   "paths": {
