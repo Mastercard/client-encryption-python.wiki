@@ -5,6 +5,8 @@
     - [Mastercard Directory Services](#mastercard-directory-services)
     - [Mastercard Pay-As-You-Go](#mastercard-pay-as-you-go)
     - [Installment APIs for Financial and Non-Financial Institutions](#installment-apis-for-financial-and-non-financial-institutions)
+    - [Payment Account Management](#payment-account-management)
+    - [MDES Token Connect](#mdes-token-connect)
 
 ## Overview <a name="overview"></a>
 Collection of Mastercard Services configuration object for the Python client encryption library.
