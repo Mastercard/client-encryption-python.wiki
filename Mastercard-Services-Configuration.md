@@ -107,3 +107,52 @@ Collection of Mastercard Services configuration object for the Python client enc
   "oaepPaddingDigestAlgorithm": "SHA-256"
 }
 ```
+
+### [Payment Account Management](https://developer.mastercard.com/documentation/payment-account-management) <a name="payment-account-management"></a>
+
+```json
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {
+        "encryptedPayload.encryptedData": "encryptedPayload"
+      },
+      "toDecrypt": {
+        "encryptedPayload": "encryptedPayload.encryptedData"
+      }
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "encryptedKey",
+  "encryptedValueFieldName": "encryptedData",
+  "dataEncoding": "hex",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
+  "decryptionKey": "./path/to/private.key",
+  "oaepPaddingDigestAlgorithm": "SHA-512",
+  "encryptionKeyFingerprintFieldName": "publicKeyFingerprint",
+  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
+}
+```
+
+### [MDES Token Connect](https://developer.mastercard.com/documentation/mdes-token-connect) <a name="mdes-token-connect"></a>
+
+```json
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {
+        "pushFundingAccount.encryptedPayload.encryptedData": "pushFundingAccount.encryptedPayload"
+      },
+      "toDecrypt": {}
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "encryptedKey",
+  "encryptedValueFieldName": "encryptedData",
+  "dataEncoding": "hex",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
+  "oaepPaddingDigestAlgorithm": "SHA-512",
+  "encryptionCertificateFingerprintFieldName": "publicKeyFingerprint",
+  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
+}
+```
