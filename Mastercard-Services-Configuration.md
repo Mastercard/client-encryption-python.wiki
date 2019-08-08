@@ -9,7 +9,7 @@
     - [MDES Token Connect](#mdes-token-connect)
 
 ## Overview <a name="overview"></a>
-Collection of Mastercard Services configuration object for the Python client encryption library.
+Predefined service configurations for the [Python client encryption](https://github.com/Mastercard/client-encryption-python) library.
 
 ## Configurations <a name="configurations"></a>
 ### [MDES  Digital Enablement API](https://developer.mastercard.com/documentation/mdes-digital-enablement-api) <a name="mdes-digital-enablement-api"></a>
