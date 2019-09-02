@@ -19,11 +19,10 @@ Predefined service configurations for the [Python client encryption](https://git
     "$": {
       "toEncrypt": {
         "cardInfo.encryptedData": "cardInfo",
-        "encryptedPayload.encryptedData": "encryptedPayload"
+        "fundingAccountInfo.encryptedPayload.encryptedData": "fundingAccountInfo.encryptedPayload"
       },
       "toDecrypt": {
-        "tokenDetail": "tokenDetail.encryptedData",
-        "encryptedPayload": "encryptedPayload.encryptedData"
+        "tokenDetail": "tokenDetail.encryptedData"
       }
     }
   },
