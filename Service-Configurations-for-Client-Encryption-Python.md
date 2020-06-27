@@ -1,18 +1,42 @@
 ## Table of Contents
 - [Overview](#overview)
 - [Configurations](#configurations)
+    - [MDES Token Connect](#mdes-token-connect)
     - [MDES Digital Enablement API](#mdes-digital-enablement-api)
-    - [Mastercard Directory Services](#mastercard-directory-services)
-    - [Mastercard Pay-As-You-Go](#mastercard-pay-as-you-go)
     - [Installment APIs for Financial and Non-Financial Institutions](#installment-apis-for-financial-and-non-financial-institutions)
     - [Payment Account Management](#payment-account-management)
-    - [MDES Token Connect](#mdes-token-connect)
+    - [Mastercard Pay on Demand](#mastercard-pay-on-demand)
+    - [Mastercard Directory Services](#mastercard-directory-services)
 
 ## Overview <a name="overview"></a>
 Predefined service configurations for the [Python client encryption](https://github.com/Mastercard/client-encryption-python) library.
 
 ## Configurations <a name="configurations"></a>
-### [MDES  Digital Enablement API](https://developer.mastercard.com/documentation/mdes-digital-enablement-api) <a name="mdes-digital-enablement-api"></a>
+
+### [MDES Token Connect](https://developer.mastercard.com/documentation/mdes-token-connect) <a name="mdes-token-connect"></a>
+
+```json
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {
+        "pushFundingAccount.encryptedPayload.encryptedData": "pushFundingAccount.encryptedPayload"
+      },
+      "toDecrypt": {}
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "encryptedKey",
+  "encryptedValueFieldName": "encryptedData",
+  "dataEncoding": "hex",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
+  "oaepPaddingDigestAlgorithm": "SHA-512",
+  "encryptionCertificateFingerprintFieldName": "publicKeyFingerprint",
+  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
+}
+```
+
+### [MDES Digital Enablement API](https://developer.mastercard.com/documentation/mdes-digital-enablement-api) <a name="mdes-digital-enablement-api"></a>
 ```json
 {
   "paths": {
@@ -37,6 +61,77 @@ Predefined service configurations for the [Python client encryption](https://git
   "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
 }
 ```
+
+### Installment APIs for [Financial](https://developer.mastercard.com/documentation/installments-api-fi) and [Non-Financial](https://developer.mastercard.com/documentation/installments-api-non-fi) Institutions <a name="installment-apis-for-financial-and-non-financial-institutions"></a>
+```json
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {
+        "configReqData.primaryAccountNumber": "configReqData",
+        "receiveIssuerApprReqData.primaryAccountNumber": "receiveIssuerApprReqData"
+      },
+      "toDecrypt": {}
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "wrappedKey",
+  "encryptedValueFieldName": "primaryAccountNumber",
+  "dataEncoding": "base64",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
+  "oaepPaddingDigestAlgorithm": "SHA-256"
+}
+```
+
+### [Payment Account Management](https://developer.mastercard.com/payment-account-management/documentation/) <a name="payment-account-management"></a>
+
+```json
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {
+        "encryptedPayload.encryptedData": "encryptedPayload"
+      },
+      "toDecrypt": {
+        "encryptedPayload": "encryptedPayload.encryptedData"
+      }
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "encryptedKey",
+  "encryptedValueFieldName": "encryptedData",
+  "dataEncoding": "hex",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
+  "decryptionKey": "./path/to/private.key",
+  "oaepPaddingDigestAlgorithm": "SHA-512",
+  "encryptionKeyFingerprintFieldName": "publicKeyFingerprint",
+  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
+}
+```
+
+### [Mastercard Pay on Demand](https://developer.mastercard.com/product/mastercard-pay-on-demand) <a name="mastercard-pay-on-demand"></a>
+```json
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {},
+      "toDecrypt": {
+        "$": "items"
+      }
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "encryptedKey",
+  "encryptedValueFieldName": "items",
+  "dataEncoding": "base64",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
+  "decryptionKey": "./path/to/private.key",
+  "oaepPaddingDigestAlgorithm": "SHA-512",
+  "encryptionCertificateFingerprintFieldName": "publicKeyFingerprint",
+  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
+}
+```
+
 
 ### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
 ```json
@@ -65,95 +160,3 @@ Predefined service configurations for the [Python client encryption](https://git
 }
 ```
 
-### [Mastercard Pay-As-You-Go](https://developer.mastercard.com/documentation/mpqr-paygo) <a name="mastercard-pay-as-you-go"></a>
-```json
-{
-  "paths": {
-    "$": {
-      "toEncrypt": {},
-      "toDecrypt": {
-        "$": "items"
-      }
-    }
-  },
-  "ivFieldName": "iv",
-  "encryptedKeyFieldName": "encryptedKey",
-  "encryptedValueFieldName": "items",
-  "dataEncoding": "base64",
-  "encryptionCertificate": "./path/to/your/encryption.crt",
-  "decryptionKey": "./path/to/private.key",
-  "oaepPaddingDigestAlgorithm": "SHA-512",
-  "encryptionCertificateFingerprintFieldName": "publicKeyFingerprint",
-  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
-}
-```
-
-### Installment APIs for [Financial](https://developer.mastercard.com/documentation/installments-api-fi) and [Non-Financial](https://developer.mastercard.com/documentation/installments-api-non-fi) Institutions <a name="installment-apis-for-financial-and-non-financial-institutions"></a>
-```json
-{
-  "paths": {
-    "$": {
-      "toEncrypt": {
-        "configReqData.primaryAccountNumber": "configReqData",
-        "receiveIssuerApprReqData.primaryAccountNumber": "receiveIssuerApprReqData"
-      },
-      "toDecrypt": {}
-    }
-  },
-  "ivFieldName": "iv",
-  "encryptedKeyFieldName": "wrappedKey",
-  "encryptedValueFieldName": "primaryAccountNumber",
-  "dataEncoding": "base64",
-  "encryptionCertificate": "./path/to/your/encryption.crt",
-  "oaepPaddingDigestAlgorithm": "SHA-256"
-}
-```
-
-### [Payment Account Management](https://developer.mastercard.com/documentation/payment-account-management) <a name="payment-account-management"></a>
-
-```json
-{
-  "paths": {
-    "$": {
-      "toEncrypt": {
-        "encryptedPayload.encryptedData": "encryptedPayload"
-      },
-      "toDecrypt": {
-        "encryptedPayload": "encryptedPayload.encryptedData"
-      }
-    }
-  },
-  "ivFieldName": "iv",
-  "encryptedKeyFieldName": "encryptedKey",
-  "encryptedValueFieldName": "encryptedData",
-  "dataEncoding": "hex",
-  "encryptionCertificate": "./path/to/your/encryption.crt",
-  "decryptionKey": "./path/to/private.key",
-  "oaepPaddingDigestAlgorithm": "SHA-512",
-  "encryptionKeyFingerprintFieldName": "publicKeyFingerprint",
-  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
-}
-```
-
-### [MDES Token Connect](https://developer.mastercard.com/documentation/mdes-token-connect) <a name="mdes-token-connect"></a>
-
-```json
-{
-  "paths": {
-    "$": {
-      "toEncrypt": {
-        "pushFundingAccount.encryptedPayload.encryptedData": "pushFundingAccount.encryptedPayload"
-      },
-      "toDecrypt": {}
-    }
-  },
-  "ivFieldName": "iv",
-  "encryptedKeyFieldName": "encryptedKey",
-  "encryptedValueFieldName": "encryptedData",
-  "dataEncoding": "hex",
-  "encryptionCertificate": "./path/to/your/encryption.crt",
-  "oaepPaddingDigestAlgorithm": "SHA-512",
-  "encryptionCertificateFingerprintFieldName": "publicKeyFingerprint",
-  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
-}
-```
