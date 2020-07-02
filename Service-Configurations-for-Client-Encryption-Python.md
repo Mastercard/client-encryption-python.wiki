@@ -116,10 +116,31 @@ Predefined service configurations for the [Python client encryption](https://git
 ### [Payment Account Reference Inquiry](https://developer.mastercard.com/product/payment-account-reference-inquiry/) <a name="payment-account-reference-inquiry"></a>
 
 ```js
-TODO
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {
+        "encryptedPayload.encryptedData": "encryptedPayload"
+      },
+      "toDecrypt": {
+        "encryptedPayload": "encryptedPayload.encryptedData"
+      }
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "encryptedKey",
+  "encryptedValueFieldName": "encryptedData",
+  "dataEncoding": "hex",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
+  "decryptionKey": "./path/to/private.key",
+  "oaepPaddingDigestAlgorithm": "SHA-512",
+  "encryptionKeyFingerprintFieldName": "publicKeyFingerprint",
+  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
+}
 ```
 
 ### [Mastercard Pay on Demand](https://developer.mastercard.com/product/mastercard-pay-on-demand) <a name="mastercard-pay-on-demand"></a>
+
 ```js
 {
   "paths": {
@@ -145,7 +166,25 @@ TODO
 ### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
 
 ```js
-TODO
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {},
+      "toDecrypt": {
+        "$": "items"
+      }
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "encryptedKey",
+  "encryptedValueFieldName": "items",
+  "dataEncoding": "base64",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
+  "decryptionKey": "./path/to/private.key",
+  "oaepPaddingDigestAlgorithm": "SHA-512",
+  "encryptionCertificateFingerprintFieldName": "publicKeyFingerprint",
+  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
+}
 ```
 
 ### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
@@ -175,17 +214,51 @@ TODO
 }
 ```
 
-
 ### [Buyer Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="buyer-payment-agent"></a>
 
 ```js
-TODO
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {
+        "card": "encryptedCard"
+      },
+      "toDecrypt": {
+        "encryptedCard": "card"
+      }
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "encryptedKey",
+  "encryptedValueFieldName": "encryptedValue",
+  "dataEncoding": "base64",
+  "encryptionCertificate": "./path/to/your/encryption.crt",
+  "decryptionKey": "./path/to/private.key",
+  "oaepPaddingDigestAlgorithm": "SHA-256",
+  "encryptionKeyFingerprintFieldName": "publicKeyFingerprint",
+  "oaepPaddingDigestAlgorithmFieldName": "oaepPaddingDigestAlgorithm"
+}
 ```
 
 ### [Supplier Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="supplier-payment-agent"></a>
 
 ```js
-TODO
+{
+  "paths": {
+    "$": {
+      "toEncrypt": {},
+      "toDecrypt": {
+        "encryptedCard": "card"
+      }
+    }
+  },
+  "ivFieldName": "iv",
+  "encryptedKeyFieldName": "encryptedKey",
+  "encryptedValueFieldName": "encryptedValue",
+  "dataEncoding": "base64",
+  "decryptionKey": "./path/to/private.key",
+  "oaepPaddingDigestAlgorithm": "SHA-256",
+  "encryptionKeyFingerprintFieldName": "publicKeyFingerprint",
+  "oaepPaddingDigestAlgorithmFieldName": "oaepPaddingDigestAlgorithm"
+}
 ```
-
-
