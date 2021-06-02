@@ -3,10 +3,9 @@
 - [Configurations](#configurations)
     - [MDES Token Connect](#mdes-token-connect)
     - [MDES Digital Enablement API](#mdes-digital-enablement-api)
-    - [Installment APIs for Financial and Non-Financial Institutions](#installment-apis-for-financial-and-non-financial-institutions)
+    - [Installment APIs](#installment-apis)
     - [Payment Account Management](#payment-account-management)
     - [Payment Account Reference Inquiry](#payment-account-reference-inquiry)
-    - [Mastercard Pay on Demand](#mastercard-pay-on-demand)
     - [Mastercard QR for Merchant Aggregators](#mastercard-qr-for-merchant-aggregators)
     - [Mastercard Directory Services](#mastercard-directory-services)
     - [Buyer Payment Agent](#buyer-payment-agent)
@@ -17,7 +16,7 @@ Predefined service configurations for the [Python client encryption](https://git
 
 ## Configurations <a name="configurations"></a>
 
-### [MDES Token Connect](https://developer.mastercard.com/documentation/mdes-token-connect) <a name="mdes-token-connect"></a>
+### MDES Token Connect <a name="mdes-token-connect"></a>
 
 ```js
 {
@@ -40,7 +39,7 @@ Predefined service configurations for the [Python client encryption](https://git
 }
 ```
 
-### [MDES Digital Enablement API](https://developer.mastercard.com/documentation/mdes-digital-enablement-api) <a name="mdes-digital-enablement-api"></a>
+### MDES Digital Enablement API <a name="mdes-digital-enablement-api"></a>
 ```js
 {
   "paths": {
@@ -66,7 +65,7 @@ Predefined service configurations for the [Python client encryption](https://git
 }
 ```
 
-### Installment APIs for [Financial](https://developer.mastercard.com/documentation/installments-api-fi) and [Non-Financial](https://developer.mastercard.com/documentation/installments-api-non-fi) Institutions <a name="installment-apis-for-financial-and-non-financial-institutions"></a>
+### Installment APIs <a name="installment-apis"></a>
 ```js
 {
   "paths": {
@@ -87,7 +86,7 @@ Predefined service configurations for the [Python client encryption](https://git
 }
 ```
 
-### [Payment Account Management](https://developer.mastercard.com/payment-account-management/documentation/) <a name="payment-account-management"></a>
+### Payment Account Management <a name="payment-account-management"></a>
 
 ```js
 {
@@ -113,7 +112,7 @@ Predefined service configurations for the [Python client encryption](https://git
 }
 ```
 
-### [Payment Account Reference Inquiry](https://developer.mastercard.com/product/payment-account-reference-inquiry/) <a name="payment-account-reference-inquiry"></a>
+### Payment Account Reference Inquiry <a name="payment-account-reference-inquiry"></a>
 
 ```js
 {
@@ -139,7 +138,7 @@ Predefined service configurations for the [Python client encryption](https://git
 }
 ```
 
-### [Mastercard Pay on Demand](https://developer.mastercard.com/product/mastercard-pay-on-demand) <a name="mastercard-pay-on-demand"></a>
+### Mastercard QR for Merchant Aggregators <a name="mastercard-qr-for-merchant-aggregators"></a>
 
 ```js
 {
@@ -163,31 +162,7 @@ Predefined service configurations for the [Python client encryption](https://git
 }
 ```
 
-### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
-
-```js
-{
-  "paths": {
-    "$": {
-      "toEncrypt": {},
-      "toDecrypt": {
-        "$": "items"
-      }
-    }
-  },
-  "ivFieldName": "iv",
-  "encryptedKeyFieldName": "encryptedKey",
-  "encryptedValueFieldName": "items",
-  "dataEncoding": "base64",
-  "encryptionCertificate": "./path/to/your/encryption.crt",
-  "decryptionKey": "./path/to/private.key",
-  "oaepPaddingDigestAlgorithm": "SHA-512",
-  "encryptionCertificateFingerprintFieldName": "publicKeyFingerprint",
-  "oaepPaddingDigestAlgorithmFieldName": "oaepHashingAlgorithm"
-}
-```
-
-### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
+### Mastercard Directory Services <a name="mastercard-directory-services"></a>
 ```js
 {
   "paths": {
@@ -214,7 +189,7 @@ Predefined service configurations for the [Python client encryption](https://git
 }
 ```
 
-### [Buyer Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="buyer-payment-agent"></a>
+### Buyer Payment Agent <a name="buyer-payment-agent"></a>
 
 ```js
 {
@@ -240,7 +215,7 @@ Predefined service configurations for the [Python client encryption](https://git
 }
 ```
 
-### [Supplier Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="supplier-payment-agent"></a>
+### Supplier Payment Agent <a name="supplier-payment-agent"></a>
 
 ```js
 {
